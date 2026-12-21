@@ -205,6 +205,7 @@ function render(filter='Todos'){grid.innerHTML=vehicles.filter(v=>filter==='Todo
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.filter)}));
 const modal=document.getElementById('vehicleModal');
 const spinViewer=document.getElementById('spinViewer');const corvetteGallery=document.getElementById('corvetteGallery');const corvettePhoto=document.getElementById('corvettePhoto');const modalImg=document.getElementById('modalImg');const viewerTabs=document.getElementById('viewerTabs');const corvetteModel=document.getElementById('corvetteModel');
+corvetteModel.addEventListener('load',()=>{if(corvetteModel.src.includes('mercedes-benz_glc_coupe.glb')&&corvetteModel.model?.materials){corvetteModel.model.materials.forEach(material=>{if(typeof material.setEmissiveFactor==='function')material.setEmissiveFactor([0,0,0]);});}});
 let currentPhotos=[];let currentPhotoIndex=0;
 function setCorvetteView(view){const isModel=view==='model';corvetteGallery.style.display=isModel?'none':'grid';spinViewer.style.display='none';corvetteModel.style.display=isModel?'block':'none';document.querySelectorAll('.viewer-tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(isModel&&typeof corvetteModel.dismissPoster==='function'){corvetteModel.dismissPoster();}}
 document.querySelectorAll('.viewer-tab').forEach(b=>b.addEventListener('click',()=>setCorvetteView(b.dataset.view)));
