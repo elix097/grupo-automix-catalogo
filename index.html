@@ -154,6 +154,21 @@
  .close{top:8px;right:8px;height:30px}
 }
 
+
+/* Celular em pé, inclusive quando o navegador solicita versão para computador */
+@media (pointer:coarse) and (orientation:portrait){
+ #vehicleModal{padding:0}
+ #vehicleModal .modal-box{width:100%;height:100dvh;max-height:none;overflow-y:auto;overflow-x:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ #vehicleModal .viewer-stage{width:100%;height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+ #vehicleModal .viewer-tabs{width:100%;flex:0 0 auto;padding:10px 58px 10px 10px}
+ #vehicleModal .photo-gallery{width:100%;height:auto;min-height:0;flex:none;grid-template-rows:auto 68px}
+ #vehicleModal .gallery-main{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
+ #vehicleModal .gallery-main img{width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:cover}
+ #vehicleModal .model-view,#vehicleModal .model-view[style*="display: block"]{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;flex:none}
+ #vehicleModal .modal-content{width:100%;min-width:0;padding:62px 20px 28px;overflow:visible}
+ #vehicleModal .close{position:absolute;top:10px;right:10px;z-index:30}
+}
+
 </style>
 </head>
 <body><div class="topline"></div>
