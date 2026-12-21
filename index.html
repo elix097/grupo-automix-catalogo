@@ -14,11 +14,11 @@
 /* Layout amplo para a ficha do veículo: visualização horizontal 16:9 + detalhes laterais */
 .modal{padding:12px}
 .modal-box{width:min(1500px,96vw);height:min(88dvh,900px);max-height:none;overflow:hidden;grid-template-columns:minmax(0,1.7fr) minmax(260px,.66fr)}
-.viewer-stage{min-height:0;height:100%;overflow:hidden}
-.photo-gallery{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) 88px}
-.gallery-main{height:100%;min-height:0;aspect-ratio:16/9}
-.gallery-main img{min-height:0;object-fit:contain}
-.gallery-thumbs{grid-template-columns:repeat(3,minmax(0,100px));justify-content:center}
+.viewer-stage{min-height:0;height:100%;overflow:hidden;justify-content:center}
+.photo-gallery{height:100%;min-height:0;grid-template-rows:auto 88px;align-content:center;justify-items:center}
+.gallery-main{width:100%;height:auto;min-height:0;aspect-ratio:16/9;flex:none}
+.gallery-main img{width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:contain}
+.gallery-thumbs{width:100%;grid-template-columns:repeat(3,minmax(0,100px));justify-content:center}
 .model-view{height:100%;min-height:0;aspect-ratio:16/9;flex:1}
 .modal-content{padding:clamp(18px,2.5vw,38px)}
 .modal-content h3{font-size:clamp(26px,2.8vw,42px)}
@@ -27,8 +27,8 @@
  .modal-box{width:100%;height:auto;max-height:94dvh;overflow:auto;grid-template-columns:1fr}
  .viewer-stage{height:auto;min-height:0}
  .photo-gallery{height:auto;min-height:0;grid-template-rows:auto 72px}
- .gallery-main{height:auto;min-height:0;aspect-ratio:16/9}
- .gallery-main img{height:100%;min-height:0;object-fit:contain}
+ .gallery-main{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
+ .gallery-main img{width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:contain}
  .gallery-thumbs{grid-template-columns:repeat(3,72px);padding:6px}
  .model-view{height:auto;min-height:0;aspect-ratio:16/9;flex:none}
  .modal-content{padding:18px 20px}
@@ -37,10 +37,10 @@
 @media(max-width:900px) and (orientation:landscape){
  .modal{padding:5px}
  .modal-box{width:98vw;height:96dvh;max-height:none;overflow:hidden;grid-template-columns:minmax(0,1.7fr) minmax(190px,.66fr)}
- .viewer-stage{height:100%;min-height:0}
- .photo-gallery{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) 58px}
- .gallery-main{height:100%;min-height:0;aspect-ratio:16/9}
- .gallery-main img{height:100%;min-height:0;object-fit:contain}
+ .viewer-stage{height:100%;min-height:0;justify-content:center}
+ .photo-gallery{height:100%;min-height:0;grid-template-rows:auto 58px;align-content:center;justify-items:center}
+ .gallery-main{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
+ .gallery-main img{width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:contain}
  .gallery-thumbs{grid-template-columns:repeat(3,48px);padding:4px;gap:5px}
  .model-view{height:100%;min-height:0;aspect-ratio:16/9;flex:1}
  .modal-content{padding:12px}
