@@ -118,6 +118,42 @@
  .close{right:8px;top:8px}
 }
 
+
+/* Ajuste estrutural: botão no painel de detalhes e visualizador preenchendo a altura */
+.modal-box{height:100dvh;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+.viewer-stage{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.viewer-tabs{position:relative;z-index:2;flex:0 0 auto}
+.photo-gallery{flex:1 1 auto;height:auto;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 76px}
+.gallery-main{height:100%;min-height:0;aspect-ratio:auto;align-self:stretch}
+.gallery-main img{display:block;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
+.model-view{display:none;flex:1 1 auto;width:100%;height:0;min-height:0;max-height:none;aspect-ratio:auto;align-self:stretch}
+.model-view[style*="display: block"]{display:block;height:0;min-height:0;flex:1 1 auto}
+.modal-content{position:relative;padding:64px clamp(18px,3vw,42px) 28px;overflow-y:auto}
+.close{position:absolute;top:14px;right:16px;left:auto;z-index:20;width:auto;height:36px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:7px;background:#e32636;color:#fff;border:0;border-radius:3px;font-size:16px;font-weight:800}
+.close span{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:700px) and (orientation:portrait){
+ .modal-box{height:100dvh;overflow-y:auto;grid-template-columns:1fr;grid-template-rows:auto auto}
+ .viewer-stage{height:auto;min-height:0}
+ .photo-gallery{flex:none;height:auto;min-height:0;grid-template-rows:auto 72px}
+ .gallery-main{height:auto;min-height:0;aspect-ratio:16/9}
+ .gallery-main img{height:100%;min-height:0;aspect-ratio:16/9;object-fit:cover}
+ .model-view{height:auto;min-height:0;aspect-ratio:16/9;flex:none}
+ .model-view[style*="display: block"]{height:auto;aspect-ratio:16/9;flex:none}
+ .modal-content{padding:62px 20px 28px;overflow:visible}
+ .close{top:12px;right:12px}
+}
+@media(max-width:900px) and (orientation:landscape){
+ .modal-box{height:100dvh;overflow:hidden;grid-template-columns:minmax(0,1.7fr) minmax(190px,.66fr);grid-template-rows:minmax(0,1fr)}
+ .viewer-stage{height:100dvh;min-height:0}
+ .photo-gallery{height:auto;min-height:0;flex:1;grid-template-rows:minmax(0,1fr) 54px}
+ .gallery-main{height:100%;min-height:0;aspect-ratio:auto}
+ .gallery-main img{height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
+ .model-view{height:0;min-height:0;flex:1}
+ .model-view[style*="display: block"]{height:0;min-height:0;flex:1}
+ .modal-content{padding:58px 14px 12px}
+ .close{top:8px;right:8px;height:30px}
+}
+
 </style>
 </head>
 <body><div class="topline"></div>
@@ -128,7 +164,7 @@
 <section class="section feature" id="experiencia"><div class="wrap feature-inner"><div class="feature-image reveal"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85" alt="Automóvel em destaque"></div><div class="feature-copy reveal"><div class="eyebrow">Grupo Automix</div><h2>Seu próximo destino começa <span>aqui.</span></h2><p>Mais do que apresentar veículos, queremos tornar sua busca mais simples e especial. Conheça os detalhes, compare suas opções e fale com nossa equipe para descobrir o veículo ideal para você.</p><div class="stats"><div><strong>06</strong><small>Modelos em destaque</small></div><div><strong>01</strong><small>Nova experiência</small></div></div></div></div></section>
 <section class="cta" id="contato"><div class="eyebrow" style="justify-content:center">Vamos conversar</div><h2>O próximo passo é seu.</h2><p>Gostou de algum veículo? Nossa equipe pode ajudar você com mais informações.</p><div class="actions"><a class="btn magnetic" href="#estoque">Ver veículos <span>↗</span></a></div></section>
 </main><footer><div class="foot"><span>© 2026 GRUPO AUTOMIX — VITRINE DEMONSTRATIVA</span><span>DESIGN • PERFORMANCE • EXPERIÊNCIA</span></div></footer>
-<div class="modal" id="vehicleModal" aria-hidden="true"><div class="modal-box"><button class="close" type="button" aria-label="Voltar ao catálogo">← <span>Voltar ao catálogo</span></button><div class="viewer-stage"><div class="viewer-tabs" id="viewerTabs" style="display:none"><button class="viewer-tab active" type="button" data-view="photos">Ver fotos reais</button><button class="viewer-tab" type="button" data-view="model">Ver modelo 3D</button></div><div class="photo-gallery" id="corvetteGallery"><div class="gallery-main"><img id="corvettePhoto" src="1797839534960.jpg" alt="Chevrolet Corvette C8 Stingray — vista frontal em três quartos"></div><div class="gallery-thumbs"><button class="gallery-thumb active" type="button" data-photo="0" aria-label="Ver foto frontal"><img src="1797839534960.jpg" alt=""></button><button class="gallery-thumb" type="button" data-photo="1" aria-label="Ver foto lateral"><img src="1797839540540.jpg" alt=""></button><button class="gallery-thumb" type="button" data-photo="2" aria-label="Ver foto traseira"><img src="1797839545346.jpg" alt=""></button></div></div><div class="spin-viewer" id="spinViewer" style="display:none" role="img" aria-label="Visualizador antigo de fotos do Chevrolet Corvette C8"><canvas id="spinCanvas" width="768" height="768"></canvas><span class="spin-hint">Arraste para girar o veículo</span></div><model-viewer class="model-view" id="corvetteModel" src="2019_chevrolet_corvette_c8_stingray.glb" alt="Modelo 3D do Chevrolet Corvette C8 Stingray" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="35deg 75deg 70%" field-of-view="30deg" interaction-prompt="auto"><div class="model-hint" slot="poster">Carregando modelo 3D...</div></model-viewer><img id="modalImg" alt=""></div><div class="modal-content"><div class="eyebrow">Detalhes do veículo</div><h3 id="modalTitle"></h3><p id="modalSpecs"></p><p id="modalPrice"></p><p>Consulte a equipe do Grupo Automix para confirmar disponibilidade e condições.</p><a class="btn" href="#contato" id="modalCta">Tenho interesse ↗</a></div></div></div><div class="spotlight"></div>
+<div class="modal" id="vehicleModal" aria-hidden="true"><div class="modal-box"><div class="viewer-stage"><div class="viewer-tabs" id="viewerTabs" style="display:none"><button class="viewer-tab active" type="button" data-view="photos">Ver fotos reais</button><button class="viewer-tab" type="button" data-view="model">Ver modelo 3D</button></div><div class="photo-gallery" id="corvetteGallery"><div class="gallery-main"><img id="corvettePhoto" src="1797839534960.jpg" alt="Chevrolet Corvette C8 Stingray — vista frontal em três quartos"></div><div class="gallery-thumbs"><button class="gallery-thumb active" type="button" data-photo="0" aria-label="Ver foto frontal"><img src="1797839534960.jpg" alt=""></button><button class="gallery-thumb" type="button" data-photo="1" aria-label="Ver foto lateral"><img src="1797839540540.jpg" alt=""></button><button class="gallery-thumb" type="button" data-photo="2" aria-label="Ver foto traseira"><img src="1797839545346.jpg" alt=""></button></div></div><div class="spin-viewer" id="spinViewer" style="display:none" role="img" aria-label="Visualizador antigo de fotos do Chevrolet Corvette C8"><canvas id="spinCanvas" width="768" height="768"></canvas><span class="spin-hint">Arraste para girar o veículo</span></div><model-viewer class="model-view" id="corvetteModel" src="2019_chevrolet_corvette_c8_stingray.glb" alt="Modelo 3D do Chevrolet Corvette C8 Stingray" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="35deg 75deg 70%" field-of-view="30deg" interaction-prompt="auto"><div class="model-hint" slot="poster">Carregando modelo 3D...</div></model-viewer><img id="modalImg" alt=""></div><div class="modal-content"><button class="close" type="button" aria-label="Voltar ao catálogo">← <span>Voltar ao catálogo</span></button><div class="eyebrow">Detalhes do veículo</div><h3 id="modalTitle"></h3><p id="modalSpecs"></p><p id="modalPrice"></p><p>Consulte a equipe do Grupo Automix para confirmar disponibilidade e condições.</p><a class="btn" href="#contato" id="modalCta">Tenho interesse ↗</a></div></div></div><div class="spotlight"></div>
 <script>
 const vehicles=[
 {name:'Chevrolet Corvette C8 Stingray',color:'Vermelho',category:'Esportivo',year:'2024',km:'2.500 km',gear:'Automático',fuel:'Gasolina',badge:'Obra-prima',price:'Sob consulta',image:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85',description:'Esportivo de presença marcante, com design escultural e proposta de alta performance. Imagem ilustrativa.'},
