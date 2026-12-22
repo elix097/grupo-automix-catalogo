@@ -273,7 +273,32 @@ if(heroVideo){
 const reelsTrack=document.getElementById('reelsTrack');
 document.getElementById('reelsPrev')?.addEventListener('click',()=>reelsTrack.scrollBy({left:-reelsTrack.clientWidth*.82,behavior:'smooth'}));
 document.getElementById('reelsNext')?.addEventListener('click',()=>reelsTrack.scrollBy({left:reelsTrack.clientWidth*.82,behavior:'smooth'}));
-reelsTrack?.querySelectorAll('.reel-restart').forEach(button=>button.addEventListener('click',()=>{const frame=button.closest('.reel-card')?.querySelector('iframe');if(!frame)return;const current=frame.src;frame.src='about:blank';setTimeout(()=>{frame.src=current},120);}));
+reelsTrack?.querySelectorAll('.reel-card').forEach(card=>{
+  const frame=card.querySelector('iframe');
+  if(frame) frame.dataset.originalSrc=frame.getAttribute('src');
+});
+reelsTrack?.querySelectorAll('.reel-restart').forEach(button=>button.addEventListener('click',()=>{
+  const frame=button.closest('.reel-card')?.querySelector('iframe');
+  if(!frame)return;
+  const original=frame.dataset.originalSrc;
+  frame.src='about:blank';
+  setTimeout(()=>{frame.src=original},180);
+}));
+if(reelsTrack && 'IntersectionObserver' in window){
+  const reelObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const frame=entry.target.querySelector('iframe');
+      if(!frame)return;
+      const original=frame.dataset.originalSrc;
+      if(entry.intersectionRatio<0.55){
+        if(frame.getAttribute('src')!=='about:blank') frame.src='about:blank';
+      }else if(frame.getAttribute('src')==='about:blank'){
+        frame.src=original;
+      }
+    });
+  },{root:reelsTrack,threshold:[0,0.55,0.75]});
+  reelsTrack.querySelectorAll('.reel-card').forEach(card=>reelObserver.observe(card));
+}
 const spot=document.querySelector('.spotlight');window.addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')},{passive:true});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.12+'px,'+(e.clientY-r.top-r.height/2)*.12+'px)' });el.addEventListener('pointerleave',()=>el.style.transform='')});grid.addEventListener('pointermove',e=>{const c=e.target.closest('.car-card');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)'});grid.addEventListener('pointerleave',e=>{const c=e.target.closest('.car-card');if(c)c.style.transform=''})}
 </script></body></html>
