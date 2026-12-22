@@ -295,6 +295,24 @@ reelsTrack?.querySelectorAll('.reel-card').forEach(card=>{
   const frame=card.querySelector('iframe');
   if(frame) frame.dataset.originalSrc=frame.getAttribute('src');
 });
+// Ao sair completamente da área visível do carrossel, descarrega o embed
+// para interromper a reprodução. Ao voltar, restaura o mesmo Reel.
+if(reelsTrack && 'IntersectionObserver' in window){
+  const reelVisibilityObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      const frame=entry.target.querySelector('iframe');
+      if(!frame)return;
+      if(entry.isIntersecting){
+        if(frame.getAttribute('src')==='about:blank'){
+          frame.src=frame.dataset.originalSrc;
+        }
+      }else if(frame.getAttribute('src')!=='about:blank'){
+        frame.src='about:blank';
+      }
+    });
+  },{root:reelsTrack,threshold:0.01});
+  reelsTrack.querySelectorAll('.reel-card').forEach(card=>reelVisibilityObserver.observe(card));
+}
 reelsTrack?.querySelectorAll('.reel-restart').forEach(button=>button.addEventListener('click',()=>{
   const frame=button.closest('.reel-card')?.querySelector('iframe');
   if(!frame)return;
