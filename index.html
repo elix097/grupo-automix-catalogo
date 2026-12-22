@@ -286,20 +286,15 @@ reelsTrack?.querySelectorAll('.reel-restart').forEach(button=>button.addEventLis
 }));
 if(reelsTrack && 'IntersectionObserver' in window){
   reelsTrack.querySelectorAll('.reel-card').forEach(card=>card.classList.add('reel-reveal'));
-  const reelObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>entry.target.classList.toggle('is-visible',entry.isIntersecting && entry.intersectionRatio>=0.35));
+  const reelRevealObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
-      const frame=entry.target.querySelector('iframe');
-      if(!frame)return;
-      const original=frame.dataset.originalSrc;
-      if(entry.intersectionRatio<0.55){
-        if(frame.getAttribute('src')!=='about:blank') frame.src='about:blank';
-      }else if(frame.getAttribute('src')==='about:blank'){
-        frame.src=original;
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        reelRevealObserver.unobserve(entry.target);
       }
     });
-  },{root:reelsTrack,threshold:[0,0.55,0.75]});
-  reelsTrack.querySelectorAll('.reel-card').forEach(card=>reelObserver.observe(card));
+  },{root:reelsTrack,threshold:0.15});
+  reelsTrack.querySelectorAll('.reel-card').forEach(card=>reelRevealObserver.observe(card));
 }
 const spot=document.querySelector('.spotlight');window.addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')},{passive:true});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.12+'px,'+(e.clientY-r.top-r.height/2)*.12+'px)' });el.addEventListener('pointerleave',()=>el.style.transform='')});grid.addEventListener('pointermove',e=>{const c=e.target.closest('.car-card');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)'});grid.addEventListener('pointerleave',e=>{const c=e.target.closest('.car-card');if(c)c.style.transform=''})}
