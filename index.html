@@ -227,23 +227,33 @@ modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('
 function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el))}
 render();observe();
 const typeTargets=[{el:document.getElementById('typeLineOne'),text:'Mais que um carro.'},{el:document.getElementById('typeLineTwo'),text:'Uma conquista.',red:true}];
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  let line=0,char=0;
-  function typeNext(){
-    if(line>=typeTargets.length){document.querySelector('.type-cursor').style.display='none';return}
-    const target=typeTargets[line];
-    if(char<target.text.length){
-      target.el.textContent+=target.text.charAt(char++);
-      setTimeout(typeNext,72);
-    }else{
-      line++;char=0;setTimeout(typeNext,320);
+const heroVideo=document.querySelector('.hero-video');
+let heroTypingStarted=false;
+function startHeroTyping(){
+  if(heroTypingStarted)return;
+  heroTypingStarted=true;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let line=0,char=0;
+    function typeNext(){
+      if(line>=typeTargets.length){document.querySelector('.type-cursor').style.display='none';return}
+      const target=typeTargets[line];
+      if(char<target.text.length){
+        target.el.textContent+=target.text.charAt(char++);
+        setTimeout(typeNext,72);
+      }else{
+        line++;char=0;setTimeout(typeNext,320);
+      }
     }
+    typeNext();
+  }else{
+    typeTargets[0].el.textContent=typeTargets[0].text;
+    typeTargets[1].el.textContent=typeTargets[1].text;
+    document.querySelector('.type-cursor').style.display='none';
   }
-  setTimeout(typeNext,450);
-}else{
-  typeTargets[0].el.textContent=typeTargets[0].text;
-  typeTargets[1].el.textContent=typeTargets[1].text;
-  document.querySelector('.type-cursor').style.display='none';
+}
+if(heroVideo){
+  heroVideo.addEventListener('playing',startHeroTyping,{once:true});
+  if(!heroVideo.paused&&!heroVideo.ended)startHeroTyping();
 }
 const spot=document.querySelector('.spotlight');window.addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')},{passive:true});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.12+'px,'+(e.clientY-r.top-r.height/2)*.12+'px)' });el.addEventListener('pointerleave',()=>el.style.transform='')});grid.addEventListener('pointermove',e=>{const c=e.target.closest('.car-card');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)'});grid.addEventListener('pointerleave',e=>{const c=e.target.closest('.car-card');if(c)c.style.transform=''})}
