@@ -253,7 +253,6 @@ function startHeroTyping(){
 }
 if(heroVideo){
   heroVideo.addEventListener('playing',startHeroTyping,{once:true});
-  if(!heroVideo.paused&&!heroVideo.ended)startHeroTyping();
 }
 const spot=document.querySelector('.spotlight');window.addEventListener('pointermove',e=>{spot.style.setProperty('--x',e.clientX+'px');spot.style.setProperty('--y',e.clientY+'px')},{passive:true});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.12+'px,'+(e.clientY-r.top-r.height/2)*.12+'px)' });el.addEventListener('pointerleave',()=>el.style.transform='')});grid.addEventListener('pointermove',e=>{const c=e.target.closest('.car-card');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*3)+'deg) translateY(-3px)'});grid.addEventListener('pointerleave',e=>{const c=e.target.closest('.car-card');if(c)c.style.transform=''})}
